@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Login Form</title>
+ <style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Background */
+body {
+    height: 100vh;
+    background: radial-gradient(circle at center, #111, #000);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Card */
+.login-container {
+    width: 400px;
+    background: #f7f7f7;
+    padding: 50px 35px;
+    border-radius: 18px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+    text-align: center;
+}
+
+/* Logo */
+.login-container img {
+    margin-bottom: 12px;
+}
+
+/* Heading */
+.login-container h2 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #2fa43a; /* Kawasaki green */
+    margin-bottom: 6px;
+}
+
+/* Sub text */
+.login-container p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+/* Input group */
+.input-group {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+/* Labels */
+.input-group label {
+    font-size: 13px;
+    color: #444;
+    margin-bottom: 6px;
+    display: block;
+}
+
+/* Inputs */
+.input-group input {
+    width: 100%;
+    padding: 14px;
+    font-size: 14px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    background-color: #f9f9f9;
+}
+
+/* Focus */
+.input-group input:focus {
+    outline: none;
+    border-color: #2fa43a;
+    box-shadow: 0 0 8px rgba(47, 164, 58, 0.3);
+}
+
+/* Button */
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    background: linear-gradient(to bottom, #3dbb4a, #2fa43a);
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* Hover */
+.submit-btn:hover {
+    background: linear-gradient(to bottom, #2fa43a, #228b2f);
+}
+ </style>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+<div class="login-container">
+<center>
+<center>
+ <h2><i class="fa-regular fa-user"></i> Login</h2>
+ <p>Enter your login credentials</p>
+ <form>
+ <div class="input-group">
+
+ <input type="text" id="username" placeholder="Enter your Username" required>
+ </div>
+ <div class="input-group">
+ 
+ <input type="password" id="password" placeholder="Enter your Password" required>
+ </div>
+ <button type="submit" class="submit-btn">Submit</button>
+ </form>
+</div>
+</body>
+</html>

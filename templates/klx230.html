@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bike EMI Calculator</title>
+    <style>
+       body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: #000204;
+}
+
+/* Main container */
+.container {
+    max-width: 10000px;
+    margin: 50px auto;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 35px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.container h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 32px;
+    color: #111;
+}
+
+/* Layout */
+.bike-details {
+    display:flex;
+    gap: 40px;
+    align-items: center;
+}
+
+/* Image section */
+.bike-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.bike-image img {
+    max-width: 800px;   /* medium–slightly large */
+    width: 180%;
+    height: auto;
+    object-fit:contain;
+    border-radius: 10px;
+}
+
+/* Info section */
+.bike-info {
+    flex: 1.2;
+}
+
+/* Highlighted price */
+.price {
+    font-size: 28px;
+    font-weight: 700;
+    color: #bd2b2b;
+    background: #f1f8f4;
+    padding: 12px 18px;
+    border-radius: 8px;
+    display: inline-block;
+    margin-bottom: 25px;
+}
+
+/* EMI Box */
+.emi-box {
+    background: #f9fafb;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.emi-box h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 22px;
+    color: #111;
+}
+
+/* Bike price inside EMI */
+.emi-box .price {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    background: #ffffff;
+    margin-bottom: 15px;
+}
+
+/* Dropdown */
+.emi-box select {
+    width: 100%;
+    padding: 10px;
+    font-size: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin-bottom: 15px;
+    outline: none;
+}
+
+.emi-box select:focus {
+    border-color: #000;
+}
+
+/* EMI button */
+.emi-box button {
+    width: 100%;
+    padding: 12px;
+    background: #000;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.emi-box button:hover {
+    background: #333;
+    transform: translateY(-1px);
+}
+
+/* EMI result */
+.result {
+    margin-top: 15px;
+    font-size: 17px;
+    font-weight: 600;
+    color: #2e7d32;
+    text-align: center;
+}
+
+.highlights {
+    margin-top: 35px;
+    background: #f9fafb;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.highlights h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 24px;
+    color: #111;
+}
+
+.highlights ul {
+    list-style: none;
+    padding: 0;
+}
+
+.highlights li {
+    padding: 10px 0;
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 15px;
+    color: #333;
+}
+
+.highlights li:last-child {
+    border-bottom: none;
+}
+
+.highlights strong {
+    color: #000;
+}
+
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>KLX 230</h1>
+
+    <div class="bike-details">
+        <div class="bike-image">
+             <img src="{{ url_for('static', filename='img/klx.jpg') }}" alt="klx">
+        </div>
+
+        <div class="bike-info">
+            <p class="price">₹ 1,84,000(Ex-showroom)</p>
+            <div class="highlights">
+    <h2>Kawasaki KLX230 – Key Highlights</h2>
+    <ul>
+        <li><strong>Engine:</strong> 233 cc, air‑cooled, 4‑stroke single‑cylinder</li>
+        <li><strong>Max Power:</strong> ~18.1 PS @ ~8,000 rpm</li>
+        <li><strong>Max Torque:</strong> ~18.3 Nm @ ~6,400 rpm</li>
+        <li><strong>Transmission:</strong> 6‑speed gearbox</li>
+        <li><strong>Suspension:</strong> 37 mm front telescopic fork and Uni‑Trak rear with adjustable preload</li>
+        <li><strong>Brakes:</strong> 265 mm front disc (twin‑piston) and 220 mm rear disc</li>
+        <li><strong>Frame:</strong> High‑tensile steel perimeter frame for off‑road stability</li>
+        <li><strong>Wheels:</strong> 21″ front and 18″ rear for trail‑ready handling</li>
+        <li><strong>Features:</strong> Digital instrument panel, electric start, dual‑purpose ABS</li>
+        <li><strong>Rugged Design:</strong> Slim fuel tank and off‑road style bodywork</li>
+    </ul>
+</div>
+
+
+           <div class="emi-box">
+    <h2>EMI Calculator</h2>
+
+    <!-- Fixed bike price -->
+    <div class="price">Bike Price: ₹ 1,84,000</div>
+
+    <!-- Fixed EMI period -->
+    <select id="tenure">
+        <option value="">Select EMI Period</option>
+        <option value="12">1 Year</option>
+        <option value="36">3 Years</option>
+        <option value="60">5 Years</option>
+    </select>
+
+    <button onclick="calculateEMI()">Calculate EMI</button>
+    <br><br>
+    <a href="{{ url_for('testdrive') }}">
+        <button>Book Test Drive</button>
+    </a>
+    <div class="result" id="emiResult"></div>
+</div>
+
+<script>
+    function calculateEMI() {
+        const bikePrice = 184000; // FIXED PRICE IN CODE
+        const months = document.getElementById("tenure").value;
+
+        if (months === "") {
+            document.getElementById("emiResult").innerText =
+                "Please select an EMI period";
+            return;
+        }
+
+        const emi = bikePrice / months;
+
+        document.getElementById("emiResult").innerText =
+            "Monthly EMI: ₹ " + emi.toFixed(2) +" approx.";
+    }
+</script>
+
+</body>
+</html>

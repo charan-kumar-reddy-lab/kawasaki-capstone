@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Our Services | Kawasaki</title>
+ <style>
+    /* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* BODY */
+body {
+    background-color: #ffffff;
+    color: #333;
+}
+
+/* LOGO */
+img {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+/* MAIN CONTAINER */
+.container {
+    width: 85%;
+    margin: auto;
+    background-color: #f9f9f9;
+    padding: 40px;
+    border-radius: 8px;
+}
+
+/* PAGE TITLE */
+.container h1 {
+    color: #2ecc71; /* Kawasaki green */
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+/* SUBTITLE */
+.container > p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 35px;
+}
+
+/* SERVICES GRID */
+.services-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* SERVICE CARD */
+.service {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 8px;
+    border-top: 5px solid #2ecc71;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+}
+
+/* SERVICE TITLE */
+.service h2 {
+    color: #000;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+/* SERVICE TEXT */
+.service p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #444;
+}
+
+/* HOVER EFFECT */
+.service:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .services-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .services-list {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        width: 95%;
+        padding: 25px;
+    }
+
+    .container h1 {
+        font-size: 28px;
+    }
+}
+ </style>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.css" integrity="sha512-NhLySQDkiKSKnT+R795uaHWRQ7D3VuIvgeOLCK8cWq4w5fq4sWF90gj8eURpTqn/f1mFzqClpOz8JPlgVTLfFw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+ </head>
+<body>
+<center>
+ <div class="container">
+ <h1>Our Services   <i class="fa-solid fa-handshake-angle"></i></h1>
+ <p>We offer a range of high-quality services to keep your Kawasaki motorcycle in top
+shape.</p>
+ <div class="services-list">
+ <!-- Service 1 -->
+ <div class="service">
+ <h2>Maintenance & Repair</h2>
+ <p>Our expert technicians provide comprehensive maintenance and repair services to
+ensure your bike runs smoothly.</p>
+ </div>
+ <!-- Service 2 -->
+ <div class="service">
+ <h2>Customization</h2>
+ <p>Make your Kawasaki uniquely yours with our customization options, including paint
+jobs, accessories, and performance upgrades.</p>
+ </div>
+ <!-- Service 3 -->
+ <div class="service">
+ <h2>Parts & Accessories</h2>
+ <p>We offer a wide range of genuine Kawasaki parts and accessories to help you get the
+best out of your motorcycle.</p>
+ </div>
+ <!-- Service 4 -->
+ <div class="service">
+ <h2>Engine Tuning</h2>
+ <p>Optimize your bike's performance with our professional engine tuning services, tailored
+to your riding style and needs.</p>
+ </div>
+ <!-- Service 5 -->
+ <div class="service">
+ <h2>Tyre Replacement</h2>
+ <p>Stay safe on the road with our tyre replacement service, offering a variety of premium
+tyre options for all terrains.</p>
+ </div>
+ <!-- Service 6 -->
+ <div class="service">
+ <h2>Pre-Delivery Inspection</h2>
+ <p>Before you take delivery, we perform a thorough inspection to ensure your Kawasaki
+meets our high standards of quality.</p>
+ </div>
+ </div>
+ </div>
+</body>
+</html>

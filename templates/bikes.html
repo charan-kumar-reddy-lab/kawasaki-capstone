@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Our Bikes | Kawasaki</title>
+ <style>
+    /* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* BODY */
+body {
+    background-color: #ffffff;
+    color: #222;
+}
+
+/* NAVBAR */
+nav {
+    background-color: #000;
+    padding: 20px 0;
+    margin-bottom: 30px;
+}
+
+nav .logo img {
+    max-width: 300px;
+    height: auto;
+}
+
+/* PAGE HEADING */
+h1 {
+    text-align: center;
+    color: #2ecc71; /* Kawasaki green */
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    text-align: center;
+    font-weight: normal;
+    color: #444;
+    margin-bottom: 30px;
+}
+
+/* BIKE LIST */
+.bikes-list {
+    width: 90%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+}
+
+/* BIKE CARD */
+.bike {
+    background-color: #f8f8f8;
+    padding: 20px;
+    border-radius: 8px;
+    border-top: 5px solid #2ecc71;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* BIKE IMAGE */
+.bike img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+/* BIKE NAME */
+.bike h2 {
+    color: #000;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+/* BIKE DESCRIPTION */
+.bike p h2 {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.5;
+}
+
+/* HOVER EFFECT */
+.bike:hover {
+    transform: translateY(-5px);
+    transition: 0.3s ease;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .bikes-list {
+        grid-template-columns: 1fr;
+    }
+
+    .bike img {
+        height: 220px;
+    }
+}
+ </style>
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+<nav>
+ <div class="logo"><center><img src="{{ url_for('static', filename='img/whi.jpg') }}" alt="whi"></center></div>
+ <div class="container">
+</nav>
+ <h1>Our Bikes      <i class="fa-sharp fa-solid fa-motorcycle"></i></h1>
+ <p><h2>Explore our range of high-performance Kawasaki motorcycles, designed for every type
+of rider.</h2></p>
+ <div class="bikes-list">
+ <!-- Bike 1 -->
+ <div class="bike">
+<a href="/ninja_300">
+ <img src="{{ url_for('static', filename='img/300.jpg') }}" alt="300">
+ </a>
+ <h2>Ninja 300</h2>
+ <p><h2>A lightweight sport bike with excellent performance, ideal for beginner
+riders.</h2></p>
+ </div>
+ <!-- Bike 2 -->
+ <div class="bike">
+ <a href="/ninja_zx10r">
+ <img src="{{ url_for('static', filename='img/10.jpg') }}" alt="10">
+ </a>
+ <h2>Ninja ZX-10R</h2>
+ <p><h2>The ultimate mid-sized supersport bike, delivering power and precision on every
+ride.</h2></p>
+ </div>
+ <!-- Bike 3 -->
+ <div class="bike">
+    <a href="/ninja_z900">
+ <img src="{{ url_for('static', filename='img/z900.jpg') }}" alt="z900">
+    </a>
+ <h2>Z900</h2>
+ <p><h2>An aggressive street fighter with a powerful engine and advanced
+features.</h2></p>
+
+ </div>
+ <!-- Bike 5 -->
+ <div class="bike">
+    <a href="/ninja_klx">
+ <img src="{{ url_for('static', filename='img/klx.jpg') }}" alt="klx">
+ </a>
+ <h2>KLX 230</h2>
+ <p><h2>A versatile adventure bike ready for any terrain, from city streets to winding
+trails.</h2></p>
+ </div>
+ </div>
+ </div>
+</body>
+</html>
